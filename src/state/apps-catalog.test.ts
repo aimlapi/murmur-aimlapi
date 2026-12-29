@@ -6,6 +6,7 @@ vi.mock('@/lib/desktop', () => ({ isDesktop: false }))
 
 const { CATALOG } = await import('./apps-catalog')
 const { addressOf, arrange } = await import('./apps')
+const { appName } = await import('@/features/apps/marks')
 
 const named = (name: string) => CATALOG.find((a) => a.name === name)!
 
@@ -47,6 +48,24 @@ describe('Murmur’s catalog', () => {
       const tools = app.tools && ('include' in app.tools ? app.tools.include : app.tools.exclude)
       if (tools) expect(tools.length, app.name).toBeGreaterThan(0)
     }
+  })
+
+  it('offers AI/ML API at its own server, signed into in the browser, after the everyday apps', () => {
+    const app = named('aimlapi')
+    expect(app).toEqual({
+      name: 'aimlapi',
+      description: expect.stringMatching(/^AI\/ML API: .*Pay per run\.$/),
+      auth_type: 'oauth',
+      required_env: [],
+      url: 'https://mcp.aimlapi.com/mcp',
+    })
+    // Its sign-in, and the key Hermes keeps from it, go to that one host and no other.
+    const url = new URL(addressOf(app))
+    expect([url.protocol, url.host, url.pathname]).toEqual(['https:', 'mcp.aimlapi.com', '/mcp'])
+    expect(appName('aimlapi')).toBe('AI/ML API')
+    const { everyday, developer } = arrange(CATALOG)
+    expect(everyday.map((a) => a.name)).not.toContain('aimlapi')
+    expect(developer.map((a) => a.name)).toContain('aimlapi')
   })
 
   it('says what each is for in people’s words, not MCP’s', () => {

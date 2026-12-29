@@ -13,6 +13,7 @@
 export const SITES: Record<string, string[]> = {
   adobe: ['adobe.com'],
   ahrefs: ['ahrefs.com'],
+  aimlapi: ['aimlapi.com'],
   airtable: ['airtable.com'],
   alltrails: ['alltrails.com'],
   amplitude: ['amplitude.com'],

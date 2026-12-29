@@ -29,6 +29,15 @@ export type CatalogApp = {
 type Entry = Omit<CatalogApp, 'required_env'> & Partial<Pick<CatalogApp, 'required_env'>>
 
 const ENTRIES: Entry[] = [
+  // Not from Hermes's catalog: AI/ML API's own hosted server (docs.aimlapi.com/quickstart/mcp).
+  // Looking up models and checking the account are free; chat, generation,
+  // embeddings and tool runs are paid from the person's AI/ML API account.
+  {
+    name: 'aimlapi',
+    description: 'AI/ML API: chat, image, video and speech models, web crawling, and document parsing. Pay per run.',
+    auth_type: 'oauth',
+    url: 'https://mcp.aimlapi.com/mcp',
+  },
   {
     name: 'airtable',
     description: 'Bases, tables, and records from your Airtable workspace.',

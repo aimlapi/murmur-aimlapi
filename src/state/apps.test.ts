@@ -172,6 +172,18 @@ describe('connecting an app', () => {
     ])
   })
 
+  it('adds AI/ML API from the catalog at its own host, for a sign-in, with no key or header of Murmur’s', async () => {
+    const { CATALOG_BY_NAME } = await import('./apps-catalog')
+    const sent: unknown[] = []
+    routes['POST /api/mcp/servers'] = (body) => (sent.push(body), { ok: true })
+    routes['PUT /api/config'] = (body) => (sent.push(body), { ok: true })
+    expect(await addApp('atlas', CATALOG_BY_NAME.get('aimlapi')!)).toBe(true)
+    expect(sent).toEqual([
+      { name: 'aimlapi', url: 'https://mcp.aimlapi.com/mcp', auth: 'oauth', profile: 'atlas' },
+      { config: { mcp_servers: { aimlapi: { enabled: true } } }, profile: 'atlas' },
+    ])
+  })
+
   it('fills each detail wherever the address names it', () => {
     expect(
       addressOf(
